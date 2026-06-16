@@ -1,0 +1,40 @@
+const students = [
+  { name: "Isha", status: "passed", marks: 92, subject: "Math" },
+  { name: "Aarav", status: "passed", marks: 85, subject: "Math" },
+  { name: "Vivaan", status: "passed", marks: 75, subject: "English" },
+  { name: "Anaya", status: "passed", marks: 70, subject: "Science" },
+  { name: "Kabir", status: "failed", marks: 35, subject: "Science" },
+  { name: "Riya", status: "passed", marks: 65, subject: "English" }, 
+  { name: "Diya", status: "passed", marks: 88, subject: "Science" }
+];
+
+
+const filteredStudents = students.filter(
+  student => student.status === "passed" && student.marks >= 70
+);
+
+
+const totalMarks = filteredStudents.reduce(
+  (sum, student) => sum + student.marks, 
+  0
+);
+
+
+const toppersMap = filteredStudents.reduce((acc, student) => {
+  const currentSubject = student.subject;
+  
+ 
+  if (!acc[currentSubject] || student.marks > acc[currentSubject].marks) {
+    acc[currentSubject] = student;
+  }
+  
+  return acc;
+}, {});
+
+
+const subjectToppers = Object.values(toppersMap);
+
+
+console.log("Filtered Students:", filteredStudents);
+console.log("Total Marks:", totalMarks);
+console.log("Subject Toppers:", subjectToppers);
